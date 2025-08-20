@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import styles from './Header.module.css';
 import ThemeToggle from '@/components/common/themetoggle/ThemeToggle.jsx'; 
 const Header = () => {
