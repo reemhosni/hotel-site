@@ -1,0 +1,143 @@
+.aboutSection {
+  padding: 5rem 2rem;
+  background-color: var(--color-background);
+  overflow: hidden; /* Prevents badge from overflowing its container on small screens */
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- Left Column: Image --- */
+.imageWrapper {
+  flex: 1;
+  position: relative;
+  min-width: 300px; /* Prevents the image from getting too squished on flex layouts */
+}
+
+.image {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+}
+
+.experienceBadge {
+  position: absolute;
+  bottom: 20px;
+  left: -40px;
+  background-color: var(--color-primary);
+  color: white;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+  padding: 1rem;
+  line-height: 1.4;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transform: rotate(-15deg);
+}
+
+/* --- Right Column: Content --- */
+.contentWrapper {
+  flex: 1.2; /* Give the text column slightly more space than the image column */
+}
+
+.subtitle {
+  color: var(--color-primary);
+  font-weight: bold;
+  letter-spacing: 1px;
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: #e2f2ef;
+  border-radius: 4px;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 2.5rem); /* Responsive font size */
+  margin: 1rem 0 1.5rem;
+  color: var(--color-text-primary);
+}
+
+.description {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  color: var(--color-text-primary);
+}
+
+.features li {
+  position: relative;
+  padding-left: 25px;
+}
+
+.features li::before {
+  content: '✔';
+  color: var(--color-primary);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+.founder {
+  margin-top: 1rem;
+}
+
+.signature {
+  font-family: 'Caveat', cursive; /* A nice signature font */
+  font-size: 2.5rem;
+  color: var(--color-text-primary);
+}
+
+.founderTitle {
+  color: var(--color-text-secondary);
+  margin-top: -10px;
+  display: block;
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .features {
+    text-align: left;
+    grid-template-columns: 1fr; /* Stack the features list into a single column */
+  }
+
+  .founder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .imageWrapper {
+    margin-bottom: 3rem;
+  }
+
+  .experienceBadge {
+    left: 10px; /* Reposition badge for the stacked mobile view */
+    bottom: -30px;
+    width: 140px;
+    height: 140px;
+  }
+}

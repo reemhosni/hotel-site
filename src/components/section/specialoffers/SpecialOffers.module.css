@@ -1,0 +1,110 @@
+.offersSection {
+  padding: 5rem 2rem;
+  background-color: var(--color-background);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.subtitle {
+  color: var(--color-primary);
+  font-weight: bold;
+  letter-spacing: 1px;
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: #e2f2ef;
+  border-radius: 4px;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  margin: 1rem 0 0;
+  color: var(--color-text-primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.offerCard {
+  position: relative;
+  height: 350px;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  color: white;
+  display: flex;
+  align-items: flex-end; /* Aligns content to the bottom */
+  padding: 2rem;
+  overflow: hidden;
+  transition: transform 0.4s ease;
+}
+
+.offerCard:hover {
+  transform: scale(1.02);
+}
+
+/* This is the dark gradient overlay that ensures text is always readable */
+.offerCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.5) 50%, transparent 100%);
+  z-index: 1; /* Sits below the content but above the background */
+}
+
+.offerContent {
+  position: relative;
+  z-index: 2; /* Ensures content is on top of the overlay */
+}
+
+.discountBadge {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 0.4rem 0.9rem;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.offerContent h3 {
+  font-size: 1.8rem;
+  margin: 1rem 0;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  color: var(--color-white);
+}
+
+.offerContent button {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.offerContent button:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr; /* Stack the cards on smaller screens */
+  }
+}

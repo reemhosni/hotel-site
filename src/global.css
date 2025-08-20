@@ -1,0 +1,85 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ========================================== */
+/*  LIGHT THEME (DEFAULT)                     */
+/* ========================================== */
+:root {
+  --color-primary: #34947E;
+  --color-primary-dark: #2a7865;
+  --color-accent: #EFAF1F;
+  --color-accent-dark: #d49a44;
+
+  --color-background: #F3F7F6;
+  --color-background-secondary: #FFFFFF;
+
+  --color-footer-background: #202322;
+  --color-card-background: #FFFFFF;
+
+  --color-text-primary: #2D3748;
+  --color-text-secondary: #718096;
+  --color-footer-text: #D1D5DB;
+  --color-white: #FFFFFF;
+
+  --color-border: #E2E8F0;
+  --color-logo-filter: none; /* Logo is dark by default */
+}
+
+/* ========================================== */
+/*  DARK THEME                              */
+/* ========================================== */
+body.dark {
+  --color-primary: #34947E; /* Green can stay the same */
+  --color-accent: #EFAF1F;   /* Gold can stay the same */
+
+  --color-background: #1A202C; /* Very dark blue/gray */
+  --color-background-secondary: #2D3748; /* Lighter dark blue/gray */
+
+  --color-footer-background: #111317; /* Almost black */
+  --color-card-background: #2D3748;
+
+  --color-text-primary: #F7FAFC; /* Off-white */
+  --color-text-secondary: #A0AEC0; /* Light gray */
+  --color-footer-text: #A0AEC0;
+
+  --color-border: #4A5568; /* Darker border */
+  --color-logo-filter: brightness(0) invert(1); /* Makes the logo white */
+}
+
+
+/* ========================================== */
+/*  GLOBAL STYLES                           */
+/* ========================================== */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-background);
+  /* Add transitions for a smooth theme change! */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+p {
+  color: var(--color-text-secondary);
+  transition: color 0.3s ease;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+/* Focus styles */
+.toggleButton:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary);
+}
+.toggleButton:focus:not(:focus-visible) {
+  box-shadow: none;
+}

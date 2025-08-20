@@ -1,0 +1,114 @@
+/* --- Main Wrapper --- */
+.sectionWrapper {
+  /* This negative margin still creates the floating effect over the hero section */
+  margin-top: -80px;
+  position: relative;
+  z-index: 10;
+  padding: 0 2rem;
+  margin-bottom: 5rem;
+}
+
+/* --- The Main Green Bar --- */
+/* This was previously the outer container, now it's the main visual element. */
+.formContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  /* Using the primary theme color for the background */
+  background-color: var(--color-primary); 
+  padding: 2rem; /* Increased padding */
+  border-radius: 12px; /* More rounded corners */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* --- The Form Itself (Now Transparent) --- */
+/* This is the most important change. The form is now just a layout container. */
+.bookingForm {
+  display: flex;
+  align-items: flex-end; /* Aligns inputs and button along their bottom edge */
+  gap: 1.5rem; /* Increased gap for better spacing */
+  
+  /* REMOVED background, shadow, and padding to make it transparent */
+}
+
+/* --- Form Groups (Label + Input) --- */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Allows form groups to share space equally */
+}
+
+.formGroup label {
+  color: white; /* Changed label color to be visible on the green background */
+  opacity: 0.9;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* --- Inputs and Selects --- */
+.formGroup input,
+.formGroup select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: none; /* Removed the border */
+  border-radius: 6px; /* Added rounded corners */
+  background-color: white;
+  color: #333; /* Darker text for inside the white inputs */
+  font-size: 1rem;
+  height: 48px; /* Set a fixed height for perfect alignment */
+  box-sizing: border-box;
+}
+
+/* Style for the placeholder text in date inputs */
+input[type="date"]::before {
+    content: attr(placeholder);
+    color: #999;
+}
+input[type="date"]:focus::before,
+input[type="date"]:valid::before {
+    display: none;
+}
+
+/* --- Submit Button --- */
+.submitButton {
+  background-color: var(--color-accent);
+  color: #333; /* Dark text on the yellow button */
+  border: none;
+  border-radius: 6px; /* Match input border-radius */
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  flex-shrink: 0;
+  height: 48px; /* Match input height for perfect alignment */
+  padding: 0 2rem;
+  transition: background-color 0.3s ease;
+  
+  /* Added for the icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.submitButton:hover {
+  background-color: #d49a44;
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 950px) {
+  .bookingForm {
+    flex-direction: column;
+    align-items: stretch; /* Make all items full width */
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sectionWrapper {
+    margin-top: -60px; /* Adjust offset for smaller screens if needed */
+    padding: 0 1rem;
+  }
+  .formContainer {
+    padding: 1.5rem;
+  }
+}

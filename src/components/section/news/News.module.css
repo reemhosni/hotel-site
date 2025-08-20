@@ -1,0 +1,39 @@
+.newsSection {
+  padding: 5rem 2rem;
+  background-color: var(--color-background);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.subtitle {
+  color: var(--color-primary);
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: #e2f2ef;
+  border-radius: 4px;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  margin: 1rem 0 0;
+  color: var(--color-text-primary);
+}
+
+.grid {
+  display: grid;
+  /* This makes the grid responsive without media queries */
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  align-items: stretch; /* Ensures cards in the same row stretch to the same height */
+}

@@ -1,0 +1,134 @@
+.servicesSection {
+  padding: 5rem 2rem;
+  background-color: var(--color-background);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+/* --- Left Column: Text --- */
+.textColumn {
+  flex: 1;
+  min-width: 300px;
+}
+
+.subtitle {
+  color: var(--color-primary);
+  font-weight: bold;
+  letter-spacing: 1px;
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: #e2f2ef;
+  border-radius: 4px;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  margin: 1rem 0 1.5rem;
+  color: var(--color-text-primary);
+}
+
+.description {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+
+.viewAllButton {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 1rem 2rem;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.viewAllButton:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* --- Right Column: Grid --- */
+.gridColumn {
+  flex: 1.5; /* Give the grid slightly more space */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.serviceCard {
+  background-color: var(--color-background-secondary);
+  padding: 2rem;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  transition: all 0.3s ease;
+}
+
+.serviceCard h3, .serviceCard p {
+  transition: color 0.3s ease;
+}
+
+.serviceCard:hover {
+  transform: translateY(-5px);
+  background-color: var(--color-primary);
+}
+
+.serviceCard:hover .cardTitle, .serviceCard:hover p {
+  color: var(--color-white);
+}
+
+.serviceCard:hover .iconWrapper {
+  background-color: var(--color-white);
+}
+
+.iconWrapper {
+  background-color: var(--color-primary);
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  transition: background-color 0.3s ease;
+}
+
+.icon {
+  font-size: 3rem;
+}
+
+.cardTitle {
+  color: var(--color-text-primary);
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.serviceCard p {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+/* --- Responsiveness --- */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 500px) {
+  .gridColumn {
+    grid-template-columns: 1fr; /* Stack cards on very small screens */
+  }
+}

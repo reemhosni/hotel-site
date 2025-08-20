@@ -1,0 +1,33 @@
+.toggleButton {
+  /* Use CSS variables for colors so they adapt to the theme */
+  background: var(--color-card-background);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+
+  /* Sizing and Shape */
+  font-size: 1.3rem; /* Makes the emoji icon larger */
+  width: 45px;
+  height: 45px;
+  border-radius: 50%; /* Makes it a perfect circle */
+
+  /* Centering the icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Other properties */
+  cursor: pointer;
+  padding: 0; /* Remove default padding */
+  overflow: hidden; /* Hides the icon as it animates in/out */
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Removes the default focus outline and adds a custom one for accessibility */
+.toggleButton:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary);
+}
+
+.toggleButton:focus:not(:focus-visible) {
+  box-shadow: none;
+}

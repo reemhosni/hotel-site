@@ -1,0 +1,148 @@
+.testimonialsSection {
+  padding: 5rem 2rem;
+  background-color: var(--color-background);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+/* --- Left Column: Image Collage --- */
+.imageColumn {
+  flex: 1;
+  position: relative;
+  min-height: 450px; /* Give the container a height */
+}
+
+.imageWrapperLarge, .imageWrapperSmall {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  position: absolute;
+}
+
+.imageWrapperLarge img, .imageWrapperSmall img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.imageWrapperLarge {
+  width: 80%;
+  height: 90%;
+  top: 0;
+  left: 0;
+}
+
+.imageWrapperSmall {
+  width: 50%;
+  height: 50%;
+  bottom: 0;
+  right: 0;
+  border: 5px solid var(--color-background); /* Creates a nice overlapping effect */
+}
+
+
+/* --- Right Column: Text --- */
+.textColumn {
+  flex: 1;
+}
+
+.subtitle {
+  color: var(--color-primary);
+  font-weight: bold;
+  letter-spacing: 1px;
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: #e2f2ef;
+  border-radius: 4px;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  margin: 1rem 0 2rem;
+  color: var(--color-text-primary);
+}
+
+/* --- Testimonial Card --- */
+.testimonialCard {
+  background-color: var(--color-background-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 2.5rem;
+  position: relative;
+}
+
+/* The large quote icon */
+.testimonialCard::before {
+  content: '“';
+  position: absolute;
+  top: 1rem;
+  right: 2rem;
+  font-size: 6rem;
+  color: var(--color-primary);
+  opacity: 0.1;
+  line-height: 1;
+}
+
+.rating {
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.quote {
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  margin-bottom: 2rem;
+  position: relative; /* Keep it above the pseudo-element */
+  z-index: 2;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.authorName {
+  display: block;
+  font-weight: bold;
+  color: var(--color-text-primary);
+}
+
+.authorTitle {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    gap: 5rem; /* Increase gap for stacked view */
+  }
+  .imageColumn {
+    width: 100%;
+    max-width: 500px;
+  }
+}
+
+@media (max-width: 500px) {
+  .imageColumn {
+    min-height: 350px;
+  }
+}
