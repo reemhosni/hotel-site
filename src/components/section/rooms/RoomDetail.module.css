@@ -1,8 +1,8 @@
-/* Room Detail Styles */
+  /* Room Detail Styles */
 .roomDetail {
   min-height: 100vh;
-  background-color: var(--bg-color);
-  color: var(--text-color);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
 }
 
 /* Hero Section */
@@ -115,14 +115,14 @@
 
 /* Details Section */
 .detailsSection {
-  background: var(--card-bg);
+  background: var(--color-card-background);
   border-radius: 12px;
   padding: 2.5rem;
   box-shadow: 0 4px 20px rgba(0,0,0,0.1);
 }
 
 .priceCard {
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
   color: white;
   padding: 2rem;
   border-radius: 12px;
@@ -135,7 +135,7 @@
 .price {
   font-size: 2.5rem;
   font-weight: bold;
-   color: var(--primary-color);
+  color: white;
 }
 
 .price span {
@@ -146,7 +146,7 @@
 
 .bookButton {
   background: rgb(68, 173, 140);
-  color: var(--primary-color);
+  color: white;
   border: none;
   padding: 1rem 2rem;
   border-radius: 50px;
@@ -185,7 +185,7 @@
   display: flex;
   justify-content: space-between;
   padding: 0.75rem 0;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .label {
@@ -224,13 +224,13 @@
   content: '✓';
   position: absolute;
   left: 0;
-  color: var(--primary-color);
+  color: var(--color-primary);
   font-weight: bold;
 }
 
 /* Policies */
 .policies {
-  background: var(--bg-secondary);
+  background: var(--color-background-secondary);
   padding: 1.5rem;
   border-radius: 8px;
 }
@@ -245,14 +245,14 @@
 /* Back Section */
 .backSection {
   padding: 2rem 0;
-  border-top: 1px solid var(--border-color);
+  border-top: 1px solid var(--color-border);
 }
 
 .backButton {
   display: inline-flex;
   align-items: center;
   padding: 1rem 2rem;
-  background: var(--primary-color);
+  background: var(--color-primary);
   color: white;
   text-decoration: none;
   border-radius: 50px;
@@ -272,12 +272,12 @@
 .error h2 {
   font-size: 2rem;
   margin-bottom: 1rem;
-  color: var(--error-color);
+  color: #e53e3e;
 }
 
 .error p {
   margin-bottom: 2rem;
-  color: var(--text-secondary);
+  color: var(--color-text-secondary);
 }
 
 /* Responsive Design */
@@ -350,14 +350,19 @@
 }
 
 /* Dark Mode Adjustments */
-[data-theme="dark"] .roomDetail {
-  background-color: var(--bg-color);
+body.dark .roomDetail {
+  background-color: var(--color-background);
 }
 
-[data-theme="dark"] .detailsSection {
-  background: var(--card-bg);
+body.dark .detailsSection {
+  background: var(--color-card-background);
 }
 
-[data-theme="dark"] .heroOverlay {
+body.dark .heroOverlay {
   background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.8));
+}
+
+body.dark .heroOverlay h1,
+body.dark .heroOverlay p {
+  color: var(--color-white);
 }

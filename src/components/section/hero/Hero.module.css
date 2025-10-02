@@ -90,3 +90,9 @@
 .servicesButton:hover {
   background-color: rgba(255, 255, 255, 0.1);
 }
+
+/* Dark Mode Adjustments */
+body.dark .content h1,
+body.dark .content p {
+  color: var(--color-white);
+}
